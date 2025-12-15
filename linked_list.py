@@ -1,4 +1,3 @@
-
 class Node:
     """
     A Node class to store integer data and a reference to the next node.
@@ -6,11 +5,11 @@ class Node:
 
     def __init__(self, data):
         """
-        TODO:
-        - Assign the provided 'data' to an instance variable.
-        - Initialize 'next' to None.
+        Assign the provided 'data' to an instance variable.
+        Initialize 'next' to None.
         """
-        pass
+        self.data = data
+        self.next = None
 
 
 class LinkedList:
@@ -20,68 +19,90 @@ class LinkedList:
 
     def __init__(self):
         """
-        TODO:
-        - Initialize 'head' to None to represent an empty list.
+        Initialize 'head' to None to represent an empty list.
         """
-        pass
+        self.head = None
 
     def insert_at_front(self, data):
         """
-        TODO:
-        - Create a new Node with 'data'.
-        - Insert it at the front of the list (head).
-        - Update 'head' to the new node.
+        Insert a new node at the front of the list (O(1)).
         """
-        pass
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
 
     def insert_at_end(self, data):
         """
-        (Optional) TODO:
-        - Create a new Node with 'data'.
-        - Traverse to the end of the list.
-        - Set the last node's 'next' reference to the new node.
+        Insert a new node at the end of the list (O(n)).
         """
-        pass
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+
+        current = self.head
+        while current.next:
+            current = current.next
+
+        current.next = new_node
 
     def recursive_sum(self):
         """
-        TODO:
-        - Use recursion to sum all node data in the list.
-        - Consider a helper function that:
-          1. Checks if the current node is None, and returns 0 if so.
-          2. Otherwise, returns node.data + recursive call on node.next.
-        - Return the total sum.
+        Use recursion to sum all node data in the list.
         """
-        pass
+
+        def helper(node):
+            # Base case: end of list
+            if node is None:
+                return 0
+            # Recursive case
+            return node.data + helper(node.next)
+
+        return helper(self.head)
 
     def recursive_reverse(self):
         """
-        TODO:
-        - Reverse the list in-place using recursion.
-        - Possible approach:
-          1. Use a helper function that accepts 'prev' and 'current'.
-          2. Base case: if current is None, return 'prev' (new head).
-          3. Otherwise, swap pointers and recurse.
-        - Update 'head' to the returned new head.
+        Reverse the list in-place using recursion.
         """
-        pass
+
+        def helper(prev, current):
+            # Base case: end of list reached
+            if current is None:
+                return prev
+
+            next_node = current.next
+            current.next = prev
+            return helper(current, next_node)
+
+        self.head = helper(None, self.head)
 
     def recursive_search(self, target):
         """
-        TODO:
-        - Return True if 'target' is found, otherwise False, using recursion.
-        - Consider a helper function that:
-          1. Returns False if the current node is None.
-          2. Returns True if current node's data == target.
-          3. Otherwise, recurse on the next node.
+        Search for a target value using recursion.
         """
-        pass
+
+        def helper(node):
+            # Base case: not found
+            if node is None:
+                return False
+            # Target found
+            if node.data == target:
+                return True
+            # Recursive case
+            return helper(node.next)
+
+        return helper(self.head)
 
     def display(self):
         """
-        TODO:
-        - Print the contents of the list for debugging.
-        - Traverse from 'head' and collect each node's data.
-        - Format output as 'val -> val -> val -> None' or similar.
+        Print the contents of the list in a readable format.
         """
-        pass
+        values = []
+        current = self.head
+
+        while current:
+            values.append(str(current.data))
+            current = current.next
+
+        print(" -> ".join(values) + " -> None")

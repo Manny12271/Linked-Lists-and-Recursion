@@ -1,6 +1,7 @@
 import unittest
 from linked_list import LinkedList
 
+
 class TestLinkedList(unittest.TestCase):
     def setUp(self):
         self.ll = LinkedList()
@@ -37,6 +38,7 @@ class TestLinkedList(unittest.TestCase):
         self.assertEqual(self.ll.head.data, 3)
         self.assertEqual(self.ll.head.next.data, 2)
         self.assertEqual(self.ll.head.next.next.data, 1)
+
 
 if __name__ == '__main__':
     unittest.main()
